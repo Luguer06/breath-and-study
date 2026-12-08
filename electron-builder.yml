@@ -9,8 +9,8 @@ files:
   - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
   - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
 extraFiles:
-  - from: LEEME-Calendarios.txt
-    to: LEEME-Calendarios.txt
+  - from: LÉEME-CALENDARIOS.txt
+    to: LÉEME-CALENDARIOS.txt
 asarUnpack:
   - resources/**
 win:
@@ -25,3 +25,8 @@ nsis:
   createDesktopShortcut: always
   oneClick: false
   allowToChangeInstallationDirectory: true
+publish:
+  provider: github
+  owner: Luguer06
+  repo: breath-and-study
+  releaseType: release

@@ -3,6 +3,7 @@ import { join, basename, extname } from 'path'
 import fs from 'fs'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
 import icon from '../../resources/icon.png?asset'
+import { autoUpdater } from 'electron-updater'
 
 const userDataPath = app.getPath('userData')
 const dataFilePath = join(userDataPath, 'datos.json')
@@ -485,6 +486,9 @@ app.whenReady().then(() => {
   })
 
   createWindow()
+  if (!is.dev) {
+  autoUpdater.checkForUpdatesAndNotify()
+}
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()
