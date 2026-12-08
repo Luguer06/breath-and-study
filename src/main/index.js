@@ -317,7 +317,45 @@ function createWindow() {
     mainWindow.loadFile(join(__dirname, '../renderer/index.html'))
   }
 }
+function migrarDatosAnteriores() {
+  try {
+    const appDataDir = app.getPath('appData')
+    const carpetaActual = app.getPath('userData')
+    const datosActuales = join(carpetaActual, 'datos.json')
 
+    if (fs.existsSync(datosActuales)) return
+
+    const posiblesCarpetasAntiguas = ['estudio-sereno', 'Breath and Study']
+    for (const nombreAntiguo of posiblesCarpetasAntiguas) {
+      const carpetaAntigua = join(appDataDir, nombreAntiguo)
+      const datosAntiguos = join(carpetaAntigua, 'datos.json')
+
+      if (carpetaAntigua.toLowerCase() !== carpetaActual.toLowerCase() && fs.existsSync(datosAntiguos)) {
+        fs.mkdirSync(carpetaActual, { recursive: true })
+        fs.copyFileSync(datosAntiguos, datosActuales)
+
+        const vaultAntiguo = join(carpetaAntigua, 'StudyVault')
+        const vaultActual = join(carpetaActual, 'StudyVault')
+        if (fs.existsSync(vaultAntiguo) && !fs.existsSync(vaultActual)) {
+          fs.cpSync(vaultAntiguo, vaultActual, { recursive: true })
+        }
+
+        for (const archivo of fs.readdirSync(carpetaAntigua)) {
+          if (archivo.endsWith('.ics') || (archivo.endsWith('.json') && archivo !== 'datos.json')) {
+            const origen = join(carpetaAntigua, archivo)
+            const destino = join(carpetaActual, archivo)
+            if (fs.statSync(origen).isFile() && !fs.existsSync(destino)) {
+              fs.copyFileSync(origen, destino)
+            }
+          }
+        }
+        break
+      }
+    }
+  } catch (error) {
+    console.error('Error migrando datos anteriores:', error)
+  }
+}
 app.whenReady().then(() => {
   electronApp.setAppUserModelId('com.breathandstudy.app')
 
@@ -484,11 +522,11 @@ app.whenReady().then(() => {
       return { ok: false, error: err.message }
     }
   })
-
+  migrarDatosAnteriores()
   createWindow()
   if (!is.dev) {
   autoUpdater.checkForUpdatesAndNotify()
-}
+  }
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()

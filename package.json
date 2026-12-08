@@ -1,6 +1,6 @@
 {
   "name": "breath-and-study",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Organizador de estudios minimalista y local",
   "main": "./out/main/index.js",
   "author": "Breath and Study",
