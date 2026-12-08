@@ -1,0 +1,27 @@
+appId: com.breathandstudy.app
+productName: Breath and Study
+directories:
+  buildResources: build
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,mts}'
+  - '!{.eslintcache,eslint.config.mjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
+extraFiles:
+  - from: LEEME-Calendarios.txt
+    to: LEEME-Calendarios.txt
+asarUnpack:
+  - resources/**
+win:
+  executableName: Breath and Study
+  icon: resources/icon.png
+  target:
+    - nsis
+nsis:
+  artifactName: ${productName}-Setup-${version}.${ext}
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+  oneClick: false
+  allowToChangeInstallationDirectory: true

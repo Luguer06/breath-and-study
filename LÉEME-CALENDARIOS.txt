@@ -1,0 +1,41 @@
+====================================================================
+  BREATH AND STUDY — GUÍA RÁPIDA DE SINCRONIZACIÓN DE CALENDARIOS
+====================================================================
+
+1. CARGA INICIAL DEL HORARIO SEMANAL (.ics) — SE HACE UNA SOLA VEZ
+--------------------------------------------------------------------
+Usa esta opción al empezar el cuatrimestre para importar de golpe
+todas tus clases recurrentes (16 semanas) y entregas iniciales:
+
+  a) En Breath and Study, abre Configuración (icono de engranaje).
+  b) En "Archivo universal .ics", marca "Incluir también el horario
+     semanal (16 semanas)" y pulsa "Guardar archivo .ics".
+  c) En iPhone: envía el archivo .ics al móvil, ábrelo, pulsa el
+     icono de Compartir (cuadrado con flecha hacia arriba) ->
+     Calendario -> "Añadir todos".
+  d) En Google Calendar (PC): pulsa "Importar todo en Google Calendar"
+     y sube el archivo Breath-and-Study.ics en la web que se abre.
+
+
+2. SINCRONIZACIÓN AUTOMÁTICA CON IPHONE (iCLOUD CALDAV)
+--------------------------------------------------------------------
+Para que cada examen o entrega nueva que apuntes en "Por hacer"
+aparezca automáticamente en tu iPhone sin volver a exportar archivos:
+
+  a) Entra en https://account.apple.com e inicia sesión.
+  b) Ve a "Inicio de sesión y seguridad" -> "Contraseñas de
+     aplicación" (requiere tener activa la autenticación en 2 pasos).
+  c) Genera una contraseña llamada "Breath and Study" y cópiala
+     (formato xxxx-xxxx-xxxx-xxxx).
+  d) En Breath and Study -> Configuración -> "iCloud Calendar",
+     escribe tu Apple ID, pega esa clave de 16 caracteres y pulsa
+     "Vincular". Tu clave queda cifrada localmente en Windows.
+
+
+3. ENVÍO RÁPIDO A GOOGLE CALENDAR (1 CLIC)
+--------------------------------------------------------------------
+Si usas Google Calendar (en Android, PC o configurado en iPhone),
+no necesitas vincular ninguna contraseña:
+
+  - En la lista "Por hacer", pulsa el icono de calendario que hay
+    a la derecha de cada entrega para abrirla lista para guardar.
