@@ -20,3 +20,7 @@ If you want to run or build the project locally from source:
 1. **Install dependencies:**
    ```bash
    npm install
+
+   ## Code Signing
+
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
